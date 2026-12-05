@@ -25,7 +25,7 @@
       "query": "path:AD-PenTest",
       "color": {
         "a": 1,
-        "rgb": 12597547
+        "rgb": 16718080
       }
     },
     {
@@ -46,14 +46,14 @@
       "query": "path:HTB",
       "color": {
         "a": 1,
-        "rgb": 13849600
+        "rgb": 2883328
       }
     },
     {
       "query": "path:Practical-Ethical-Hacking",
       "color": {
         "a": 1,
-        "rgb": 2600544
+        "rgb": 16735770
       }
     },
     {
@@ -88,6 +88,6 @@
   "repelStrength": 12,
   "linkStrength": 0.8,
   "linkDistance": 200,
-  "scale": 0.15714136202940038,
+  "scale": 0.1571413620294002,
   "close": false
 }
