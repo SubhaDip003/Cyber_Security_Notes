@@ -1,6 +1,4 @@
-# Cloud Notes
-
-Quick reference (not part of the CWL lesson files). Full course map: [README](README.md) · [INDEX](INDEX.md).
+Quick reference
 
 ---
 
