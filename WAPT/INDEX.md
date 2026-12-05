@@ -1,3 +1,9 @@
+---
+tags:
+  - vault-index
+  - topic/wapt
+---
+
 # WAPT — Index
 
 Navigation only — note bodies are not modified.

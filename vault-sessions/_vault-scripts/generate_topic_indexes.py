@@ -48,6 +48,7 @@ SEGMENT_LABEL = {
     "1. Modern AI Fundamentals": "1 — Modern AI",
     "2. AI Security Fundamentals": "2 — AI security",
     "1. Intro": "1 — Intro",
+    "2. AWS Security Fundamentals": "Module 2 — AWS Security Fundamentals",
 }
 
 MODULE_SHORT = {
@@ -68,6 +69,17 @@ MODULE_SHORT = {
     "5.-web-fuzzing": "5 — Web fuzzing",
     "6.-javascript-deobfuscation": "6 — JavaScript deobfuscation",
     "8.-sql-injection-fundamentals": "8 — SQL injection",
+}
+
+TOPIC_TAGS = {
+    "AD-PenTest": "topic/ad-pentest",
+    "AI-LLM-Security": "topic/ai-llm-security",
+    "Cloud Security": "topic/cloud-security",
+    "HTB": "topic/htb",
+    "Practical-Ethical-Hacking": "topic/practical-ethical-hacking",
+    "tools": "topic/tools",
+    "VAPT": "topic/vapt",
+    "WAPT": "topic/wapt",
 }
 
 TOPIC_TITLES = {
@@ -91,9 +103,16 @@ TOPIC_ENTRY: dict[str, list[tuple[str, str]]] = {
         ("CWL/README.md", "CWL index"),
     ],
     "Cloud Security": [
+        ("README.md", "Landing (README)"),
+        ("Cloud Notes.md", "Quick notes (AWS CLI, scratch)"),
+        ("CWL/README.md", "CWL — Cloud Security Fundamentals (course index)"),
         (
-            "CWL/Cloud Security Fundamentals/1. Intro/1.1 Introduction to Cloud Computing & Cloud Security Fundamentals.md",
-            "1.1 Cloud security fundamentals",
+            "CWL/Cloud Security Fundamentals/1. Introduction to Cloud Computing & Cloud Security Fundamentals.md",
+            "Module 1 — Introduction & cloud security fundamentals",
+        ),
+        (
+            "CWL/Cloud Security Fundamentals/2. AWS Security Fundamentals/README.md",
+            "Module 2 — AWS Security Fundamentals (2.1–2.4)",
         ),
     ],
     "HTB": [
@@ -156,6 +175,8 @@ def humanize_stem(stem: str) -> str:
         return MODULE_SHORT[stem]
     if " " in stem and "-" not in stem:
         return stem
+    if "Open-Source" in stem or "open-source" in stem:
+        return stem.replace("-", " ").replace("Aws", "AWS")
     m = re.match(r"^(\d+(?:\.\d+)*)\s*[-.]?\s*(.+)$", stem)
     if m:
         num, rest = m.group(1), m.group(2).strip()
@@ -234,11 +255,14 @@ def build_index(topic: str) -> str:
     ]
 
     entry = TOPIC_ENTRY.get(topic, [])
+    entry_lines: list[str] = []
     if entry:
         for rel_path, label in entry:
             target = topic_root / rel_path
             if target.exists() or topic == "WAPT":
-                lines.append(md_link(index_file, target, label))
+                entry_lines.append(md_link(index_file, target, label))
+    if entry_lines:
+        lines.extend(entry_lines)
     else:
         lines.append("- _(none yet)_")
 
@@ -353,6 +377,11 @@ def vault_footer(index_file: Path, topic: str) -> list[str]:
     return out
 
 
+def index_frontmatter(topic: str) -> str:
+    tag = TOPIC_TAGS.get(topic, "topic/other")
+    return f"---\ntags:\n  - vault-index\n  - {tag}\n---\n\n"
+
+
 def main() -> None:
     for topic in TOPICS:
         topic_root = ROOT / topic
@@ -360,7 +389,8 @@ def main() -> None:
             continue
         topic_root.mkdir(parents=True, exist_ok=True)
         out = topic_root / "INDEX.md"
-        out.write_text(build_index(topic), encoding="utf-8")
+        body = build_index(topic)
+        out.write_text(index_frontmatter(topic) + body, encoding="utf-8")
         print(f"Wrote {out.relative_to(ROOT)}")
 
 

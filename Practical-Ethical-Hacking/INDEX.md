@@ -1,3 +1,9 @@
+---
+tags:
+  - vault-index
+  - topic/practical-ethical-hacking
+---
+
 # Practical-Ethical-Hacking — Index
 
 Navigation only — note bodies are not modified.

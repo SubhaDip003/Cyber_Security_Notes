@@ -2,7 +2,8 @@
 
 Concise cybersecurity notes for learning, practice, and security mastery.
 
-**Managing this vault:** [USER-GUIDE.md](USER-GUIDE.md) — folders, images, INDEX/README, and daily workflows.
+**Managing this vault:** [USER-GUIDE.md](USER-GUIDE.md) — folders, images, INDEX/README, and daily workflows.  
+**Obsidian graph:** [GRAPH-VIEW.md](GRAPH-VIEW.md) — topic hub links and color rules.
 
 ## Study topics
 
@@ -10,7 +11,7 @@ Concise cybersecurity notes for learning, practice, and security mastery.
 | --- | --- | --- |
 | AD-PenTest | [INDEX](AD-PenTest/INDEX.md) | [AD PenTesting](AD-PenTest/AD%20PenTesting.md), [README](AD-PenTest/README.md) |
 | AI-LLM-Security | [INDEX](AI-LLM-Security/INDEX.md) | [AI LLM Security](AI-LLM-Security/AI%20LLM%20Security.md) |
-| Cloud Security | [INDEX](Cloud%20Security/INDEX.md) | CWL track (growing) |
+| Cloud Security | [INDEX](Cloud%20Security/INDEX.md) | [README](Cloud%20Security/README.md) · [CWL](Cloud%20Security/CWL/README.md) |
 | HTB | [INDEX](HTB/INDEX.md) | [Web Pentester TOC](HTB/WEB%20PENETRATION%20TESTER/WEB%20PENETRATION%20TESTER.md) |
 | Practical-Ethical-Hacking | [INDEX](Practical-Ethical-Hacking/INDEX.md) | [SUMMARY](Practical-Ethical-Hacking/SUMMARY.md) |
 | tools | [INDEX](tools/INDEX.md) | [README](tools/README.md) — security tool cheat sheets |

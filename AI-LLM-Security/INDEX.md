@@ -1,3 +1,9 @@
+---
+tags:
+  - vault-index
+  - topic/ai-llm-security
+---
+
 # AI-LLM-Security — Index
 
 Navigation only — note bodies are not modified.

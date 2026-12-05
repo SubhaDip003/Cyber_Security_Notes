@@ -1,3 +1,9 @@
+---
+tags:
+  - vault-index
+  - topic/tools
+---
+
 # tools — Index
 
 Navigation only — note bodies are not modified.

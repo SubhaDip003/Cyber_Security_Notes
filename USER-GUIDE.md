@@ -104,7 +104,7 @@ All images live under **`attachments/`**, in one subfolder per topic:
 | HTB | `attachments/HTB-Images/` |
 | Practical-Ethical-Hacking | `attachments/Practical-Ethical-Hacking-Images/` |
 | VAPT | `attachments/VAPT-Images/` |
-| Cloud Security (new images) | Create `attachments/Cloud Security-Images/` or `Cloud-Security-Images/` and use consistently |
+| Cloud Security (CWL) | `attachments/Cloud Security/CWL-CSF/` (see existing lesson notes) |
 | tools / WAPT | Create `{Topic}-Images` when you add screenshots |
 
 ### Adding an image to a note
@@ -219,6 +219,32 @@ Some very deep AD paths may be missing from INDEX on Windows. Use [AD PenTesting
 
 Use **relative Markdown links** in anything you want readable on GitHub (INDEX, root README, this guide). Wikilinks inside personal notes are optional.
 
+### Graph view (Obsidian)
+
+The vault is set up for a **hub-and-spoke** graph: lesson notes link from each topic **`INDEX.md`**; topic INDEX files link to each other; [GRAPH-VIEW.md](GRAPH-VIEW.md) links to every topic INDEX.
+
+| Piece | Role |
+| --- | --- |
+| [GRAPH-VIEW.md](GRAPH-VIEW.md) | Central hub (`tag:vault-hub`, light node) |
+| `<Topic>/INDEX.md` | Topic hub (`tag:vault-index` + `tag:topic/…`) |
+| `.obsidian/graph.json` | Colors by folder path, default search filter |
+
+**Default graph filter** (editable in Graph → Filters):
+
+```text
+-path:vault-sessions -path:attachments
+```
+
+Hides automation scripts and image files from the graph. **Orphans** are hidden by default; turn on *Show orphans* in Graph settings to find notes with no links.
+
+**Colors** (first match in `graph.json`): AD red, AI purple, Cloud blue, HTB orange, PEH green, tools amber, VAPT teal, WAPT gray.
+
+**After new notes:** run `generate_topic_indexes.py` so INDEX links to them and they appear connected in the graph.
+
+**Optional:** add YAML tags on a lesson (frontmatter only) for tag clusters — e.g. `tags: [aws, iam]`. Do not tag every file unless you want a busier graph.
+
+**Committed settings:** `graph.json` is synced with the repo; personal layout (pan/zoom) stays in gitignored `workspace.json`.
+
 ---
 
 ## 10. Checklist (print-friendly)
@@ -228,7 +254,7 @@ Use **relative Markdown links** in anything you want readable on GitHub (INDEX, 
 - [ ] File under correct **topic** folder  
 - [ ] Images in `attachments/<Topic>-Images/`  
 - [ ] Relative image paths in note  
-- [ ] Ran `generate_topic_indexes.py`  
+- [ ] Ran `generate_topic_indexes.py` (keeps graph links current)  
 - [ ] Updated topic **README** only if it’s a major addition  
 
 **New topic (rare)**

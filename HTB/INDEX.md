@@ -1,3 +1,9 @@
+---
+tags:
+  - vault-index
+  - topic/htb
+---
+
 # HTB — Index
 
 Navigation only — note bodies are not modified.
