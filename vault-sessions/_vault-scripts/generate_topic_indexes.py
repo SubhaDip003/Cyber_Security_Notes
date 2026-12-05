@@ -130,48 +130,55 @@ def md_link(index_file: Path, target: Path, label: str) -> str:
     return f"- [{label}]({href})"
 
 
-CLOUD_CWL_MODULES: list[tuple[str, list[tuple[str, str]]]] = [
-    (
-        "Module 1",
-        [
-            (
-                "CWL/Cloud Security Fundamentals/1. Introduction to Cloud Computing "
-                "& Cloud Security Fundamentals.md",
-                "1. Introduction to Cloud Computing & Cloud Security Fundamentals",
-            ),
-        ],
-    ),
-    (
-        "Module 2 — AWS Security Fundamentals",
-        [
-            (
-                "CWL/Cloud Security Fundamentals/2. AWS Security Fundamentals/"
-                "2.1 AWS Architecture & IAM Components.md",
-                "2.1 AWS Architecture & IAM Components",
-            ),
-            (
-                "CWL/Cloud Security Fundamentals/2. AWS Security Fundamentals/"
-                "2.2 AWS Attack Surface S3, EC2 & Secrets.md",
-                "2.2 AWS Attack Surface S3, EC2 & Secrets",
-            ),
-            (
-                "CWL/Cloud Security Fundamentals/2. AWS Security Fundamentals/"
-                "2.3 AWS Logging & Monitoring.md",
-                "2.3 AWS Logging & Monitoring",
-            ),
-            (
-                "CWL/Cloud Security Fundamentals/2. AWS Security Fundamentals/"
-                "2.4 AWS Open-Source Security Arsenal.md",
-                "2.4 AWS Open Source Security Arsenal",
-            ),
-        ],
-    ),
-]
+CLOUD_MODULE_1_TITLE = "Module 1"
+CLOUD_MODULE_2_TITLE = "Module 2 — AWS Security Fundamentals"
+
+
+def cloud_lesson_label(stem: str) -> str:
+    if "Open-Source" in stem:
+        return stem.replace("Open-Source", "Open Source")
+    return stem
+
+
+def cloud_lesson_sort_key(path: Path) -> tuple:
+    m = re.match(r"^(\d+(?:\.\d+)*)", path.stem)
+    if m:
+        nums = tuple(int(x) for x in m.group(1).split("."))
+        return (0, nums, path.stem.lower())
+    return (1, (), path.stem.lower())
+
+
+def discover_cloud_cwl_modules(topic_root: Path) -> list[tuple[str, list[tuple[str, str]]]]:
+    """Build Cloud CWL outline from folder structure (new lessons auto-appear after sync)."""
+    csf = topic_root / "CWL" / "Cloud Security Fundamentals"
+    modules: list[tuple[str, list[tuple[str, str]]]] = []
+    if not csf.is_dir():
+        return modules
+
+    mod1: list[tuple[str, str]] = []
+    for path in sorted(csf.glob("1. *.md"), key=cloud_lesson_sort_key):
+        rel = path.relative_to(topic_root).as_posix()
+        mod1.append((rel, cloud_lesson_label(path.stem)))
+    if mod1:
+        modules.append((CLOUD_MODULE_1_TITLE, mod1))
+
+    mod2_dir = csf / "2. AWS Security Fundamentals"
+    mod2: list[tuple[str, str]] = []
+    if mod2_dir.is_dir():
+        for path in sorted(mod2_dir.glob("*.md"), key=cloud_lesson_sort_key):
+            if path.name == "README.md":
+                continue
+            rel = path.relative_to(topic_root).as_posix()
+            mod2.append((rel, cloud_lesson_label(path.stem)))
+    if mod2:
+        modules.append((CLOUD_MODULE_2_TITLE, mod2))
+
+    return modules
 
 
 def cloud_cwl_course_lines(index_file: Path, topic_root: Path) -> list[str]:
     lines = ["", "## CWL → Cloud Security Fundamentals", ""]
-    for module_title, lessons in CLOUD_CWL_MODULES:
+    for module_title, lessons in discover_cloud_cwl_modules(topic_root):
         lines.append(f"- **{module_title}**")
         for rel_path, label in lessons:
             target = topic_root / rel_path
@@ -292,6 +299,8 @@ def build_index(topic: str) -> str:
         "",
         "## Vault",
         md_link(index_file, ROOT / "README.md", "Cyber_Security_Notes"),
+        md_link(index_file, ROOT / "GRAPH-VIEW.md", "Graph view hub"),
+        md_link(index_file, ROOT / "USER-GUIDE.md", "User guide"),
         "",
         "## Entry points",
     ]

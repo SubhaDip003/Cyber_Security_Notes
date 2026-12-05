@@ -10,6 +10,8 @@ Navigation only — note bodies are not modified.
 
 ## Vault
 - [Cyber_Security_Notes](../README.md)
+- [Graph view hub](../GRAPH-VIEW.md)
+- [User guide](../USER-GUIDE.md)
 
 ## Entry points
 - [Landing (README)](README.md)

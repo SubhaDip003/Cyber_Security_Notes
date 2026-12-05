@@ -2,7 +2,26 @@
 
 How to add notes, images, and navigation in this vault without breaking structure. **Study content lives in topic folders; automation lives in `vault-sessions`.**
 
-Quick links: [Vault hub](README.md) · [Regenerate indexes](#regenerate-index-files) · [Images](#images-and-attachments)
+Quick links: [Vault hub](README.md) · [Sync links after new notes](#sync-links-after-every-new-note) · [Images](#images-and-attachments)
+
+---
+
+## Sync links after every new note
+
+Whenever you **create or generate** a new `.md` note or session in **any topic**, run the link script so INDEX, graph hubs, and Obsidian structure stay current. The script reads each topic’s **folder layout** (Cloud CWL lessons are picked up automatically from `CWL/Cloud Security Fundamentals/`).
+
+```text
+python "D:\R00T\Cyber_Security\vault-sessions\sync_vault_links.py"
+```
+
+| Step | What you do | What the script does |
+| --- | --- | --- |
+| 1 | Add note under the right topic folder (same structure as siblings) | — |
+| 2 | Add images under `attachments/…` if needed | — |
+| 3 | **Run `sync_vault_links.py`** | Updates all `INDEX.md`, `GRAPH-VIEW.md`, `LINK-STRUCTURE.md`, Cloud CWL READMEs |
+| 4 | Optional: commit / Obsidian Git sync | — |
+
+**Does not change lesson text** — only navigation files. Orphans are listed in `vault-sessions/_vault-scripts/link_audit_report.txt` (e.g. AD deep paths on Windows).
 
 ---
 
@@ -38,7 +57,7 @@ Cyber_Security/
 
 | Folder | Use for |
 | --- | --- |
-| [vault-sessions](vault-sessions/README.md) | `generate_topic_indexes.py`, GitBook migration, attachment helpers |
+| [vault-sessions](vault-sessions/README.md) | `manage_vault_links.py`, GitBook migration, attachment helpers |
 
 **Rule:** Never put lab/course notes inside `vault-sessions/` or `.obsidian/`.
 
@@ -139,11 +158,7 @@ That script knows these projects: `AD-PenTest`, `AI-LLM-Security`, `HTB`, `Pract
 
 ## 6. Regenerate INDEX files
 
-After **adding**, **renaming**, or **moving** any `.md` note (except `INDEX.md` itself):
-
-```powershell
-python "D:\R00T\Cyber_Security\vault-sessions\_vault-scripts\generate_topic_indexes.py"
-```
+After **adding**, **renaming**, or **moving** any `.md` note (except `INDEX.md` itself), run **`sync_vault_links.py`** (see top of this guide).
 
 This rewrites every topic’s `INDEX.md` with:
 
@@ -166,7 +181,7 @@ Some very deep AD paths may be missing from INDEX on Windows. Use [AD PenTesting
 1. Create `Topic/.../my-new-lesson.md`.
 2. Add images under `attachments/<Topic>-Images/`.
 3. Link images with relative paths.
-4. Run `generate_topic_indexes.py`.
+4. Run `manage_vault_links.py`.
 5. Commit/sync (Obsidian Git or git) when ready.
 
 ### B. New HTB module section
@@ -239,7 +254,7 @@ Hides automation scripts and image files from the graph. **Orphans** are hidden 
 
 **Colors** (first match in `graph.json`): AD red, AI purple, Cloud blue, HTB orange, PEH green, tools amber, VAPT teal, WAPT gray.
 
-**After new notes:** run `generate_topic_indexes.py` so INDEX links to them and they appear connected in the graph.
+**After new notes:** run `manage_vault_links.py` so INDEX and GRAPH-VIEW link to them for the graph.
 
 **Optional:** add YAML tags on a lesson (frontmatter only) for tag clusters — e.g. `tags: [aws, iam]`. Do not tag every file unless you want a busier graph.
 
@@ -254,7 +269,7 @@ Hides automation scripts and image files from the graph. **Orphans** are hidden 
 - [ ] File under correct **topic** folder  
 - [ ] Images in `attachments/<Topic>-Images/`  
 - [ ] Relative image paths in note  
-- [ ] Ran `generate_topic_indexes.py` (keeps graph links current)  
+- [ ] Ran **`sync_vault_links.py`** (keeps INDEX + graph links current)  
 - [ ] Updated topic **README** only if it’s a major addition  
 
 **New topic (rare)**
@@ -276,7 +291,7 @@ Hides automation scripts and image files from the graph. **Orphans** are hidden 
 
 | Need | Action |
 | --- | --- |
-| Regenerate navigation | `python vault-sessions\_vault-scripts\generate_topic_indexes.py` |
+| Regenerate navigation & graph links | `python vault-sessions\sync_vault_links.py` |
 | Script list | [vault-sessions/_vault-scripts/README.md](vault-sessions/_vault-scripts/README.md) |
 | Vault hub | [README.md](README.md) |
 

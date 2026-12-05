@@ -1,0 +1,38 @@
+Vault link audit — 2026-12-05T20:05:48.249425+00:00
+Root: D:\R00T\Cyber_Security
+
+## AD-PenTest
+Notes: 37 | Linked from INDEX: 35
+Orphans (2):
+  - AD-PenTest\active-directory-penetration-testing-and-redteaming\active-directory-penetration-testing-complete-guide\1.-reconnaissance-techniques-in-active-directory-and-gaining-access\1.5-kerberoasting\1.5.2-kerberoasting-with-impacket.md
+  - AD-PenTest\active-directory-penetration-testing-and-redteaming\active-directory-penetration-testing-complete-guide\3.-privilege-escalation-in-active-directory\3.4-local-privilege-escalation-techniques\3.4.1-local-privilege-escalation-seimpersonate.md
+
+## AI-LLM-Security
+Notes: 10 | Linked from INDEX: 10
+Orphans: none
+
+## Cloud Security
+Notes: 7 | Linked from INDEX: 7
+Orphans: none
+
+## HTB
+Notes: 85 | Linked from INDEX: 85
+Orphans: none
+
+## Practical-Ethical-Hacking
+Notes: 5 | Linked from INDEX: 5
+Orphans: none
+
+## tools
+Notes: 0 | Linked from INDEX: 0
+Orphans: none
+
+## VAPT
+Notes: 4 | Linked from INDEX: 4
+Orphans: none
+
+## WAPT
+Notes: 0 | Linked from INDEX: 0
+Orphans: none
+
+Total orphans (all topics): 2

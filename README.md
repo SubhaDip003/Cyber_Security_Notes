@@ -3,7 +3,7 @@
 Concise cybersecurity notes for learning, practice, and security mastery.
 
 **Managing this vault:** [USER-GUIDE.md](USER-GUIDE.md) — folders, images, INDEX/README, and daily workflows.  
-**Obsidian graph:** [GRAPH-VIEW.md](GRAPH-VIEW.md) — topic hub links and color rules.
+**After every new note (any topic):** `python vault-sessions/sync_vault_links.py` · **Graph:** [GRAPH-VIEW.md](GRAPH-VIEW.md)
 
 ## Study topics
 

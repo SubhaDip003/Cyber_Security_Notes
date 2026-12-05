@@ -10,6 +10,8 @@ Navigation only — note bodies are not modified.
 
 ## Vault
 - [Cyber_Security_Notes](../README.md)
+- [Graph view hub](../GRAPH-VIEW.md)
+- [User guide](../USER-GUIDE.md)
 
 ## Entry points
 - [Landing (README)](README.md)
@@ -26,6 +28,7 @@ Navigation only — note bodies are not modified.
     - [2.2 AWS Attack Surface S3, EC2 & Secrets](CWL/Cloud%20Security%20Fundamentals/2.%20AWS%20Security%20Fundamentals/2.2%20AWS%20Attack%20Surface%20S3%2C%20EC2%20%26%20Secrets.md)
     - [2.3 AWS Logging & Monitoring](CWL/Cloud%20Security%20Fundamentals/2.%20AWS%20Security%20Fundamentals/2.3%20AWS%20Logging%20%26%20Monitoring.md)
     - [2.4 AWS Open Source Security Arsenal](CWL/Cloud%20Security%20Fundamentals/2.%20AWS%20Security%20Fundamentals/2.4%20AWS%20Open-Source%20Security%20Arsenal.md)
+    - [2.5 AWS Pentest](CWL/Cloud%20Security%20Fundamentals/2.%20AWS%20Security%20Fundamentals/2.5%20AWS%20Pentest.md)
 
 ## Other
 
