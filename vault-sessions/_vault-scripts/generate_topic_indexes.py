@@ -106,14 +106,6 @@ TOPIC_ENTRY: dict[str, list[tuple[str, str]]] = {
         ("README.md", "Landing (README)"),
         ("Cloud Notes.md", "Quick notes (AWS CLI, scratch)"),
         ("CWL/README.md", "CWL — Cloud Security Fundamentals (course index)"),
-        (
-            "CWL/Cloud Security Fundamentals/1. Introduction to Cloud Computing & Cloud Security Fundamentals.md",
-            "Module 1 — Introduction & cloud security fundamentals",
-        ),
-        (
-            "CWL/Cloud Security Fundamentals/2. AWS Security Fundamentals/README.md",
-            "Module 2 — AWS Security Fundamentals (2.1–2.4)",
-        ),
     ],
     "HTB": [
         ("README.md", "HTB landing"),
@@ -136,6 +128,56 @@ def md_link(index_file: Path, target: Path, label: str) -> str:
     rel = os.path.relpath(target, index_file.parent).replace("\\", "/")
     href = quote(rel, safe="/:")
     return f"- [{label}]({href})"
+
+
+CLOUD_CWL_MODULES: list[tuple[str, list[tuple[str, str]]]] = [
+    (
+        "Module 1",
+        [
+            (
+                "CWL/Cloud Security Fundamentals/1. Introduction to Cloud Computing "
+                "& Cloud Security Fundamentals.md",
+                "1. Introduction to Cloud Computing & Cloud Security Fundamentals",
+            ),
+        ],
+    ),
+    (
+        "Module 2 — AWS Security Fundamentals",
+        [
+            (
+                "CWL/Cloud Security Fundamentals/2. AWS Security Fundamentals/"
+                "2.1 AWS Architecture & IAM Components.md",
+                "2.1 AWS Architecture & IAM Components",
+            ),
+            (
+                "CWL/Cloud Security Fundamentals/2. AWS Security Fundamentals/"
+                "2.2 AWS Attack Surface S3, EC2 & Secrets.md",
+                "2.2 AWS Attack Surface S3, EC2 & Secrets",
+            ),
+            (
+                "CWL/Cloud Security Fundamentals/2. AWS Security Fundamentals/"
+                "2.3 AWS Logging & Monitoring.md",
+                "2.3 AWS Logging & Monitoring",
+            ),
+            (
+                "CWL/Cloud Security Fundamentals/2. AWS Security Fundamentals/"
+                "2.4 AWS Open-Source Security Arsenal.md",
+                "2.4 AWS Open Source Security Arsenal",
+            ),
+        ],
+    ),
+]
+
+
+def cloud_cwl_course_lines(index_file: Path, topic_root: Path) -> list[str]:
+    lines = ["", "## CWL → Cloud Security Fundamentals", ""]
+    for module_title, lessons in CLOUD_CWL_MODULES:
+        lines.append(f"- **{module_title}**")
+        for rel_path, label in lessons:
+            target = topic_root / rel_path
+            lines.append(md_link(index_file, target, label).replace("- ", "    - ", 1))
+        lines.append("")
+    return lines
 
 
 def humanize_words(text: str) -> str:
@@ -292,6 +334,19 @@ def build_index(topic: str) -> str:
             ]
         )
         lines.append(md_link(index_file, ROOT / "vault-sessions" / "README.md", "vault-sessions"))
+        lines.extend(vault_footer(index_file, topic))
+        return "\n".join(lines)
+
+    if topic == "Cloud Security":
+        lines.extend(cloud_cwl_course_lines(index_file, topic_root))
+        lines.extend(
+            [
+                "## Other",
+                "",
+                md_link(index_file, topic_root / "Cloud Notes.md", "Cloud Notes"),
+                "",
+            ]
+        )
         lines.extend(vault_footer(index_file, topic))
         return "\n".join(lines)
 
