@@ -6,7 +6,7 @@ tags:
 
 # Link structure map
 
-_Generated 2026-12-05 20:05 UTC by `manage_vault_links.py`._
+_Generated 2026-12-12 19:35 UTC by `manage_vault_links.py`._
 
 ## Hub layers
 
@@ -20,7 +20,7 @@ _Generated 2026-12-05 20:05 UTC by `manage_vault_links.py`._
 | --- | --- | ---: | ---: |
 | AD-PenTest | [AD-PenTest/INDEX.md](AD-PenTest/INDEX.md) | 37 | 127% |
 | AI-LLM-Security | [AI-LLM-Security/INDEX.md](AI-LLM-Security/INDEX.md) | 10 | 220% |
-| Cloud Security | [Cloud Security/INDEX.md](Cloud%20Security/INDEX.md) | 7 | 285% |
+| Cloud Security | [Cloud Security/INDEX.md](Cloud%20Security/INDEX.md) | 11 | 172% |
 | HTB | [HTB/INDEX.md](HTB/INDEX.md) | 85 | 114% |
 | Practical-Ethical-Hacking | [Practical-Ethical-Hacking/INDEX.md](Practical-Ethical-Hacking/INDEX.md) | 5 | 340% |
 | tools | [tools/INDEX.md](tools/INDEX.md) | 0 | — |

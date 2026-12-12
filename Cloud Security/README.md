@@ -12,9 +12,6 @@ Notes for **CWL Cloud Security Fundamentals** and related cloud security practic
 
 ## CWL → Cloud Security Fundamentals
 
-- **Module 1**
-    - [1. Introduction to Cloud Computing & Cloud Security Fundamentals](CWL/Cloud%20Security%20Fundamentals/1.%20Introduction%20to%20Cloud%20Computing%20%26%20Cloud%20Security%20Fundamentals.md)
-
 - **Module 2 — AWS Security Fundamentals**
     - [2.1 AWS Architecture & IAM Components](CWL/Cloud%20Security%20Fundamentals/2.%20AWS%20Security%20Fundamentals/2.1%20AWS%20Architecture%20%26%20IAM%20Components.md)
     - [2.2 AWS Attack Surface S3, EC2 & Secrets](CWL/Cloud%20Security%20Fundamentals/2.%20AWS%20Security%20Fundamentals/2.2%20AWS%20Attack%20Surface%20S3%2C%20EC2%20%26%20Secrets.md)

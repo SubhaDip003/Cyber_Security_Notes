@@ -1,4 +1,4 @@
-Vault link audit — 2026-12-05T20:05:48.249425+00:00
+Vault link audit — 2026-12-12T19:35:03.379285+00:00
 Root: D:\R00T\Cyber_Security
 
 ## AD-PenTest
@@ -12,8 +12,13 @@ Notes: 10 | Linked from INDEX: 10
 Orphans: none
 
 ## Cloud Security
-Notes: 7 | Linked from INDEX: 7
-Orphans: none
+Notes: 11 | Linked from INDEX: 6
+Orphans (5):
+  - Cloud Security\CWL\Cloud Security Fundamentals\1. Intro\1.1 Introduction to Cloud Computing & Cloud Security Fundamentals.md
+  - Cloud Security\CWL\Cloud Security Fundamentals\3. Microsoft Azure Security Fundamentals\3.1 Azure Architecture & Entra ID.md
+  - Cloud Security\CWL\Cloud Security Fundamentals\3. Microsoft Azure Security Fundamentals\3.2 Azure Attack Surface Storage Account & Key vault.md
+  - Cloud Security\CWL\Cloud Security Fundamentals\3. Microsoft Azure Security Fundamentals\3.3 Azure Logging & Defender Telemetry.md
+  - Cloud Security\CWL\Cloud Security Fundamentals\3. Microsoft Azure Security Fundamentals\3.4 Azure Open-Source Security Arsenal.md
 
 ## HTB
 Notes: 85 | Linked from INDEX: 85
@@ -35,4 +40,4 @@ Orphans: none
 Notes: 0 | Linked from INDEX: 0
 Orphans: none
 
-Total orphans (all topics): 2
+Total orphans (all topics): 7
